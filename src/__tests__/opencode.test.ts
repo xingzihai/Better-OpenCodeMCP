@@ -222,6 +222,24 @@ describe("opencodeTool", () => {
       expect(lastArg).toContain("Analyze code");
       expect(lastArg).toContain("Output guidance: Return as bullet points");
     });
+
+    it("should pass --dir flag when workingDirectory is provided", async () => {
+      await opencodeTool.execute({
+        task: "Test task",
+        workingDirectory: "/path/to/project",
+      });
+
+      const args = (child_process.spawn as Mock).mock.calls[0][1];
+      expect(args).toContain("--dir");
+      expect(args).toContain("/path/to/project");
+    });
+
+    it("should not pass --dir flag when workingDirectory is not provided", async () => {
+      await opencodeTool.execute({ task: "Test task" });
+
+      const args = (child_process.spawn as Mock).mock.calls[0][1];
+      expect(args).not.toContain("--dir");
+    });
   });
 
   describe("task creation", () => {

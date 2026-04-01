@@ -61,6 +61,7 @@ export interface OpenCodeToolArgs {
   outputGuidance?: string;
   model?: string;
   sessionTitle?: string;
+  workingDirectory?: string;
 }
 
 export interface OpenCodeToolResult {
